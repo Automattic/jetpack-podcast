@@ -1,39 +1,56 @@
 {
 	"name": "automattic/jetpack-podcast",
 	"description": "Jetpack Podcast: the wp-admin podcasting experience, REST settings, and RSS feed customization.",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-a8c-mc-stats": "^4.1.0",
-		"automattic/jetpack-admin-ui": "^0.18.3",
-		"automattic/jetpack-assets": "^5.0.27",
-		"automattic/jetpack-blocks": "^4.0.2",
-		"automattic/jetpack-connection": "^9.24.0",
-		"automattic/jetpack-plans": "^0.17.0",
-		"automattic/jetpack-status": "^7.1.4",
-		"automattic/jetpack-wp-build-polyfills": "^0.8.5"
+		"automattic/jetpack-a8c-mc-stats": "^4.1.1-alpha",
+		"automattic/jetpack-admin-ui": "^0.18.4-alpha",
+		"automattic/jetpack-assets": "^5.0.28-alpha",
+		"automattic/jetpack-blocks": "^4.0.3-alpha",
+		"automattic/jetpack-connection": "^9.24.1-alpha",
+		"automattic/jetpack-plans": "^0.17.1-alpha",
+		"automattic/jetpack-status": "^7.1.5-alpha",
+		"automattic/jetpack-wp-build-polyfills": "^0.8.6-alpha"
 	},
 	"require-dev": {
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12",
-		"automattic/jetpack-seo": "^0.18.1"
+		"automattic/jetpack-seo": "^0.18.2-alpha",
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
 	"suggest": {
 		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
 	},
+	"extra": {
+		"autorelease": true,
+		"branch-alias": {
+			"dev-trunk": "2.4.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-podcast/compare/v${old}...v${new}"
+		},
+		"dependencies": {
+			"test-only": [
+				"packages/my-jetpack"
+			]
+		},
+		"mirror-repo": "Automattic/jetpack-podcast",
+		"textdomain": "jetpack-podcast",
+		"version-constants": {
+			"::PACKAGE_VERSION": "src/class-podcast.php"
+		}
+	},
 	"scripts": {
 		"build-development": "pnpm run build",
 		"build-production": "pnpm run build-production",
-		"watch": [
-			"Composer\\Config::disableProcessTimeout",
-			"pnpm run watch"
-		],
 		"phpunit": [
 			"phpunit-select-config phpunit.#.xml.dist --colors=always"
 		],
@@ -45,27 +62,10 @@
 		],
 		"test-php-coverage": [
 			"php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
+		],
+		"watch": [
+			"Composer\\Config::disableProcessTimeout",
+			"pnpm run watch"
 		]
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"autorelease": true,
-		"mirror-repo": "Automattic/jetpack-podcast",
-		"branch-alias": {
-			"dev-trunk": "2.4.x-dev"
-		},
-		"textdomain": "jetpack-podcast",
-		"version-constants": {
-			"::PACKAGE_VERSION": "src/class-podcast.php"
-		},
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-podcast/compare/v${old}...v${new}"
-		},
-		"dependencies": {
-			"test-only": [
-				"packages/my-jetpack"
-			]
-		}
 	}
 }
