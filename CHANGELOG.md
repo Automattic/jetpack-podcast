@@ -14,6 +14,7 @@ This is an alpha version! The changes listed here are not final.
 
 ### Fixed
 - Podcast Episode block: Update the episode duration when replacing the audio or video file.
+- Prevent PHP errors by limiting direct access to files.
 
 ## [2.4.1] - 2026-12-28
 ### Fixed
